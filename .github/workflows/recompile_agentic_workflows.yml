@@ -34,6 +34,12 @@ jobs:
         run: |
           gh extension install github/gh-aw
           gh aw compile --approve
+      - uses: plengauer/opentelemetry-github/actions/instrument/deploy-local@af82b8c3e169f06062ac75ffa55f40e221299d36 # v5.67.0
+        with:
+          github_token: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+        env:
+          OTEL_EXPORTER_OTLP_ENDPOINT: '${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}'
+          OTEL_EXPORTER_OTLP_HEADERS: '${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}'
       - id: push
         run: |
           if [ -z "$(git status --porcelain)" ]; then exit 0; fi
