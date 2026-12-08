@@ -23,6 +23,7 @@ jobs:
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
         with:
           secrets_to_redact: '["${{ github.token }}","${{ secrets.ACTIONS_GITHUB_TOKEN }}","${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}","${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}"]'
+          only_job: true
       - uses: plengauer/opentelemetry-github/actions/instrument/deploy@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         with:
           github_token: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
