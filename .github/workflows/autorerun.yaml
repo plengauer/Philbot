@@ -7,6 +7,19 @@ env:
 
 on:
   workflow_dispatch:
+    inputs:
+      traceparent:
+        description: Trace context traceparent
+        required: false
+        type: string
+      tracestate:
+        description: Trace context tracestate
+        required: false
+        type: string
+      baggage:
+        description: Trace context baggage
+        required: false
+        type: string
   schedule:
     - cron: '0 0 * * *'
 
@@ -17,6 +30,7 @@ jobs:
       - uses: plengauer/opentelemetry-github/actions/instrument/job@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         with:
           secrets_to_redact: '["${{ github.token }}","${{ secrets.ACTIONS_GITHUB_TOKEN }}"]'
+          only_job: true
       - uses: plengauer/autorerun@01cbbd02fa9641d3e243b12190be63c7aa3a13c5 # v0.38.0
         with:
           github_token: ${{ secrets.ACTIONS_GITHUB_TOKEN }}

@@ -1,8 +1,8 @@
 name: OpenTelemetry
 
 on:
-  workflow_run:
-    workflows: [.github/workflows/copilot-setup-steps.yml, Analyze, Autobackport, Automatic Rerun, Autotriage, Autoversion, Claude, CodeQL, Copilot, Copilot cloud agent, Copilot code review, Dependency Graph, Greetings, OpenAI Codex, Publish Debian Baremetal, Publish Debian Configuration, Publish Debian Containerized, Publish Debian Recommended, Publish Debian Root, Publish Image Backend, Publish Image Collector, Publish Image Discord Gateway 2 HTTP, Publish Image Discord Gateway 2 HTTP Master, Publish Image Scheduler, Publish Image Voice, Publish Package Backend, Publish Package Discord Gateway 2 HTTP, Publish Package Scheduler, Publish Package Voice, Recompile Agentic Workflows, Renovate, Rerequest Reviews, Test Integration, Update Debian Repository]
+  workflow_run: # zizmor: ignore[dangerous-triggers] No untrusted code is run.
+    workflows: [.github/workflows/copilot-setup-steps.yml, Autobackport, Autotriage, Autoversion, Claude, CodeQL, Copilot, Copilot cloud agent, Copilot code review, Dependency Graph, OpenAI Codex, Publish Debian Baremetal, Publish Debian Configuration, Publish Debian Containerized, Publish Debian Recommended, Publish Debian Root, Publish Image Backend, Publish Image Collector, Publish Image Discord Gateway 2 HTTP, Publish Image Discord Gateway 2 HTTP Master, Publish Image Scheduler, Publish Image Voice, Publish Package Backend, Publish Package Discord Gateway 2 HTTP, Publish Package Scheduler, Publish Package Voice, Rerequest Reviews]
     types:
       - completed
 
