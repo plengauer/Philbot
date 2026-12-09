@@ -36,7 +36,7 @@ jobs:
       - uses: oxsecurity/megalinter@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
         env:
           MEGALINTER_CONFIG: .github/mega-linter.yml
-          GITHUB_TOKEN: ${{ secrets.ACTIONS_GITHUB_TOKEN || github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_ALL_CODEBASE: ${{ github.event_name != 'pull_request' }}
           GITHUB_STATUS_REPORTER: true
           GITHUB_COMMENT_REPORTER: true
