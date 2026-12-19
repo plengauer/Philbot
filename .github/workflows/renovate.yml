@@ -28,7 +28,7 @@ jobs:
         with:
           secrets_to_redact: '["${{ github.token }}","${{ secrets.ACTIONS_GITHUB_TOKEN }}"]'
       - id: broker
-        uses: plengauer/github-token-broker@9f6c6533753f03df2f7bff0bf3691088a147ec61 # main
+        uses: plengauer/github-token-broker@dc6a7c95ca9b0508e71b780bd538a0eadedbf313
         with:
           url: ${{ vars.TOKEN_BROKER_URL }}
       - uses: renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d # v48.0.2
