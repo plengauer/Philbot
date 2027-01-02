@@ -1,2 +1,2 @@
-FROM otel/opentelemetry-collector:0.166.0
+FROM otel/opentelemetry-collector:0.167.0
 EXPOSE 4318
